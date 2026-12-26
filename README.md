@@ -10,3 +10,7 @@
 - 10문항, 1분이면 완료
 - 결과 공유 문구 복사·공유 지원
 - 오락용 테스트이며 의학적 진단이 아닙니다
+
+만든 이의 다른 도구: [사장님답글 생성기](https://treo66243-ctrl.github.io/review-generator/) — 매장·배달 리뷰 답글 작성 도우미 (문구팩은 판매 준비 중, 아직 구매 불가)
+
+의견·다음 주제 투표: https://github.com/treo66243-ctrl/dopamine-test/discussions (GitHub 로그인 필요)
