@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>도파민 점집 — 10문항 오락 테스트</title>
+<meta name="description" content="기상부터 새벽까지 하루를 따라가는 10문항 오락 테스트. 내 도파민 점괘와 처방을 보고 친구 결과와 비교해 보세요.">
+<meta name="theme-color" content="#2a0f4d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도파민 점집">
+<meta property="og:title" content="도파민 점집 — 10문항 오락 테스트">
+<meta property="og:description" content="기상부터 새벽까지 하루를 따라가는 10문항 오락 테스트. 내 도파민 점괘와 처방을 보고 친구 결과와 비교해 보세요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="도파민 점집 — 10문항 오락 테스트">
+<meta name="twitter:description" content="기상부터 새벽까지 하루를 따라가는 10문항 오락 테스트. 내 도파민 점괘와 처방을 보고 친구 결과와 비교해 보세요.">
+<meta property="og:url" content="https://treo66243-ctrl.github.io/dopamine-test/">
+<meta property="og:image" content="https://treo66243-ctrl.github.io/dopamine-test/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="도파민 점집 점술사">
+<meta name="twitter:image" content="https://treo66243-ctrl.github.io/dopamine-test/og-image.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: radial-gradient(120% 60% at 50% 0%, #4b1d7a 0%, #2a0f4d 55%, #1c0836 100%);
+    color: #fff7ec; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 20px 16px 96px; position: relative; overflow-x: hidden;
+  }
+  body::before, body::after {
+    content: "✦  ·  ✧     ·   ✦        ·    ✧  ·     ✦";
+    position: fixed; left: 0; right: 0; text-align: center;
+    color: rgba(255,214,245,.35); font-size: 15px; letter-spacing: 26px; pointer-events: none;
+  }
+  body::before { top: 14px; } body::after { bottom: 64px; }
+  .wrap { width: 100%; max-width: 480px; position: relative; z-index: 1; }
+  .brand { text-align: center; margin: 6px 0 18px; }
+  .brand .badge {
+    display: inline-block; background: #ff4fa3; color: #fff;
+    font-size: 12px; font-weight: 800; letter-spacing: 2px;
+    padding: 6px 14px; border-radius: 999px; transform: rotate(-2deg);
+    box-shadow: 0 4px 14px rgba(255,79,163,.45); margin-bottom: 12px;
+  }
+  .brand h2 { font-size: 34px; font-weight: 900; letter-spacing: -1px; text-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .brand .sub { margin-top: 4px; font-size: 12px; color: #d9b8ff; letter-spacing: 4px; font-weight: 700; }
+  .card {
+    background: #fff7ec; color: #2a0f4d; border-radius: 28px;
+    padding: 26px 22px 28px; box-shadow: 0 18px 44px rgba(10,0,30,.5);
+  }
+  .hero { margin: -26px -22px 22px; border-radius: 28px 28px 0 0; overflow: hidden; position: relative; }
+  .hero img { width: 100%; display: block; aspect-ratio: 4/3.4; object-fit: cover; }
+  .hero .sticker {
+    position: absolute; right: 14px; bottom: 14px; background: #ffd93d; color: #2a0f4d;
+    font-size: 13px; font-weight: 900; padding: 8px 14px; border-radius: 999px;
+    transform: rotate(3deg); box-shadow: 0 6px 16px rgba(0,0,0,.3);
+  }
+  h1 { font-size: 29px; font-weight: 900; line-height: 1.32; letter-spacing: -.5px; text-align: center; margin-bottom: 12px; }
+  h1 .hl { color: #ff4fa3; }
+  .desc { font-size: 15.5px; line-height: 1.75; color: #5b4a78; text-align: center; margin-bottom: 24px; }
+  .meta { display: flex; gap: 8px; justify-content: center; margin-bottom: 22px; flex-wrap: wrap; }
+  .meta span { background: #f1e4ff; color: #6d28b8; font-size: 12.5px; font-weight: 800; padding: 7px 12px; border-radius: 999px; }
+  button { font-family: inherit; cursor: pointer; border: none; width: 100%; transition: transform .1s, box-shadow .1s; }
+  button:active { transform: scale(.98); }
+  .btn-main {
+    background: linear-gradient(135deg, #ff4fa3, #ff7ac0); color: #fff;
+    font-size: 18px; font-weight: 900; padding: 17px; border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(255,79,163,.45);
+  }
+  .progress-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .progress-label { font-size: 13px; font-weight: 900; color: #ff4fa3; letter-spacing: 1px; }
+  .progress-bar { height: 10px; background: #f1e4ff; border-radius: 999px; margin-bottom: 30px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #b388ff, #ff4fa3); border-radius: 999px; width: 0%; transition: width .3s ease; }
+  .q-num { text-align: center; font-size: 13px; font-weight: 900; color: #b388ff; letter-spacing: 3px; margin-bottom: 10px; }
+  .q-text { font-size: 24px; font-weight: 900; line-height: 1.45; letter-spacing: -.5px; text-align: center; margin-bottom: 30px; min-height: 70px; }
+  .choice {
+    background: #fff; color: #2a0f4d; text-align: center;
+    font-size: 17px; font-weight: 800; padding: 20px 16px; margin-bottom: 12px;
+    border: 2px solid #ead9ff; border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(109,40,184,.10);
+  }
+  .choice:hover { border-color: #ff4fa3; background: #fff0f7; }
+  .choice.selected { border-color: #ff4fa3; background: #fff0f7; box-shadow: 0 0 0 2px #ff4fa3 inset; }
+  .btn-back {
+    width: auto; min-width: 76px; min-height: 44px; padding: 10px 12px;
+    background: transparent; color: #6d28b8; font-size: 14px; font-weight: 900;
+    border-radius: 999px;
+  }
+  .btn-back.invisible { visibility: hidden; }
+  .result-tag {
+    display: table; margin: 0 auto 16px; background: #6d28b8; color: #fff;
+    font-weight: 900; font-size: 13px; padding: 7px 16px; border-radius: 999px;
+    letter-spacing: 2px; transform: rotate(-1.5deg); box-shadow: 0 6px 16px rgba(109,40,184,.4);
+  }
+  .result-lead { text-align: center; font-size: 15px; color: #5b4a78; font-weight: 700; margin-bottom: 6px; }
+  .result-name:focus, .q-text:focus { outline: none; }
+  .result-name { font-size: 36px; font-weight: 900; line-height: 1.3; letter-spacing: -1px; text-align: center; margin-bottom: 24px; }
+  .result-name .hl { color: #ff4fa3; }
+  .fortune { background: #2a0f4d; color: #fff7ec; border-radius: 20px; padding: 20px; margin-bottom: 12px; text-align: center; }
+  .fortune .label { font-size: 12px; font-weight: 900; color: #ffd93d; letter-spacing: 4px; margin-bottom: 8px; }
+  .fortune .text { font-size: 20px; font-weight: 900; line-height: 1.55; }
+  .rx { background: #fff0f7; border: 2px dashed #ff9ecb; border-radius: 20px; padding: 18px; margin-bottom: 24px; text-align: center; }
+  .rx .label { font-size: 12px; font-weight: 900; color: #ff4fa3; letter-spacing: 4px; margin-bottom: 8px; }
+  .rx .text { font-size: 18px; font-weight: 800; line-height: 1.5; color: #2a0f4d; }
+  .btn-share {
+    background: linear-gradient(135deg, #ff4fa3, #ff7ac0); color: #fff;
+    font-size: 17px; font-weight: 900; padding: 16px; border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(255,79,163,.4); margin-bottom: 12px;
+  }
+  .btn-retry { background: #f1e4ff; color: #6d28b8; font-size: 16px; font-weight: 900; padding: 15px; border-radius: 18px; }
+  .btn-fix-last { background: transparent; color: #6d28b8; font-size: 14px; font-weight: 900; min-height: 44px; padding: 12px; border-radius: 18px; margin-top: 6px; }
+  .copied { text-align: center; font-size: 14px; color: #ff4fa3; font-weight: 800; min-height: 20px; margin-bottom: 10px; }
+  .share-fallback { width: 100%; min-height: 96px; resize: vertical; font-family: inherit; font-size: 14px; line-height: 1.6; color: #2a0f4d; background: #fff; border: 2px solid #ead9ff; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .disclaimer {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+    background: rgba(28,8,54,.92); backdrop-filter: blur(6px);
+    color: #c9a8f5; font-size: 12.5px; text-align: center; padding: 14px 16px;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="badge">🔮 무료 오락 테스트</div>
+    <h2>도파민 점집</h2>
+    <div class="sub">DOPAMINE FORTUNE</div>
+  </div>
+
+  <section id="screen-start" class="card">
+    <div class="hero">
+      <img src="hero.webp" alt="도파민 점집 점술사">
+      <div class="sticker">10문항 · 짧게 한 판</div>
+    </div>
+    <h1>내 <span class="hl">도파민</span> 점괘</h1>
+    <p class="desc">기상부터 새벽까지, 하루를 따라가는 10문항.<br>가볍게 그대의 도파민 기운을 읽어드리오.<br>솔직하게 답할수록 점괘가 더 흥미롭게 풀리니라.</p>
+    <div class="meta"><span>✨ 결과 5유형</span><span>🔮 점괘 + 처방</span><span>💌 친구 공유</span></div>
+    <button class="btn-main" id="btn-start">점괘 보러 가기 →</button>
+  </section>
+
+  <section id="screen-quiz" class="card hidden">
+    <div class="progress-row">
+      <span class="progress-label" id="progress-label">1 / 10</span>
+      <button class="btn-back invisible" id="btn-back" type="button">← 이전</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="q-num">QUESTION</div>
+    <div class="q-text" id="q-text" tabindex="-1"></div>
+    <button class="choice" id="choice-a"></button>
+    <button class="choice" id="choice-b"></button>
+  </section>
+
+  <section id="screen-result" class="card hidden">
+    <div class="result-tag">✦ 도파민 점집 결과 ✦</div>
+    <div class="result-lead">그대는 바로…</div>
+    <div class="result-name" id="result-name" tabindex="-1"></div>
+    <div class="fortune">
+      <div class="label">점 괘</div>
+      <div class="text" id="result-fortune"></div>
+    </div>
+    <div class="rx">
+      <div class="label">처 방</div>
+      <div class="text" id="result-rx"></div>
+    </div>
+    <div class="copied" id="copied-msg"></div>
+    <textarea class="share-fallback hidden" id="share-fallback" readonly aria-label="공유 문구 직접 복사"></textarea>
+    <button class="btn-share" id="btn-share">💌 공유 문구 복사하기</button>
+    <button class="btn-retry" id="btn-retry">다시 하기</button>
+    <button class="btn-fix-last" id="btn-fix-last" type="button">← 마지막 문항 수정</button>
+  </section>
+</div>
+
+<footer class="disclaimer">재미로 보는 점괘예요<br>※ 본 점괘는 순수 오락용이며 의학적 진단이 아닙니다</footer>
+
+<script>
+"use strict";
+
+// 10문항 C안: 5유형, 유형당 선택지 4개, 10개 쌍이 각각 정확히 1번씩 대결
+// 유형: shortform=엄지마비 릴스귀신, alert=빨간배지 집착령, spending=새벽3시 결제요괴,
+//       runaway=도파민 폭주족(배속·동시실행·멀티라방·풀출력), sage=디지털 해탈신선
+var QUESTIONS = [
+  { text: "눈 뜨자마자 손이 가는 건?", a: "릴스 피드부터 쭉", aType: "shortform", b: "빨간 배지부터 싹", bType: "alert" },
+  { text: "출근길 내 도파민 루틴은?", a: "숏폼 무한 스와이프", aType: "shortform", b: "2배속 오디오+뉴스 동시", bType: "runaway" },
+  { text: "밥 먹을 때 폰이 울리면?", a: "알림 0개까지 확인", aType: "alert", b: "무음 두고 밥만 집중", bType: "sage" },
+  { text: "잠깐 쉬는 5분, 내 선택은?", a: "일단 릴스 몇 개만", aType: "shortform", b: "폰 덮고 창밖 멍때리기", bType: "sage" },
+  { text: "퇴근 후 집 도착하자마자?", a: "밀린 톡 배지 정리", aType: "alert", b: "영상 켜고 게임도 돌린다", bType: "runaway" },
+  { text: "소파에 앉으면 먼저?", a: "릴스부터 무한 재생", aType: "shortform", b: "쇼핑앱 장바구니 구경", bType: "spending" },
+  { text: "폰 알림이 뜨면?", a: "배지 0개까지 싹 확인", aType: "alert", b: "쿠폰 마감 전 결제", bType: "spending" },
+  { text: "마지막 자극은?", a: "장바구니 결제부터", aType: "spending", b: "라방 2개 동시 시청", bType: "runaway" },
+  { text: "내 폰은?", a: "밝기·볼륨 최대로 밤샘", aType: "runaway", b: "폰은 방 밖에 충전", bType: "sage" },
+  { text: "3시 장바구니 앞에서?", a: "지금 결제, 아침에 갚음", aType: "spending", b: "하룻밤 묵히고 다시 보기", bType: "sage" }
+];
+
+var TYPES = {
+  shortform: { name: "엄지마비 릴스귀신", fortune: "엄지가 먼저 가고 주인은 뒤늦게 따라오는구나", rx: "릴스 앱을 홈 화면 마지막 장으로 옮기기", share: "내 엄지는 이미 내 것이 아니래 👻" },
+  alert:     { name: "빨간배지 집착령",   fortune: "빨간 점 하나에 마음이 들썩이는구나", rx: "가장 자주 보는 앱의 알림 배지 끄기", share: "빨간 점이 나를 조종한대 👀" },
+  spending:  { name: "새벽3시 결제요괴",  fortune: "달이 뜨면 장바구니가 불어나는구나", rx: "자주 쓰는 쇼핑 앱 하나 지금 로그아웃해 두기", share: "내 지갑은 밤에 잠을 안 잔대 🌙" },
+  runaway:   { name: "도파민 폭주족",     fortune: "재미 하나론 성에 안 차는 팔자로다", rx: "폰 보기 전 15분 종료 타이머 맞추기", share: "내 뇌는 오늘도 놀이공원 개장 🎢" },
+  sage:      { name: "디지털 해탈신선",   fortune: "폰을 내려놓으니 산천이 네 것이로다", rx: "오늘 밤 침대에 폰 안 들고 가기", share: "나 하산해도 된대 🧘" }
+};
+var TYPE_KEYS = ["shortform", "alert", "spending", "runaway", "sage"];
+
+// answers: 길이 10의 boolean 배열 (true = 첫 번째 선택지)
+// 1선택지 = 1유형 1점. 최고점 유형 승리.
+// 2자 동점: 두 유형이 맞붙은 문항에서 고른 쪽이 승리.
+// 3자 이상 동점: Q10부터 역순으로 보며 동점 유형을 처음 고른 문항의 유형 승리.
+function computeResult(answers) {
+  var scores = {};
+  TYPE_KEYS.forEach(function (k) { scores[k] = 0; });
+  var picks = [];
+  for (var i = 0; i < QUESTIONS.length; i++) {
+    var pick = answers[i] ? QUESTIONS[i].aType : QUESTIONS[i].bType;
+    picks.push(pick);
+    scores[pick]++;
+  }
+  var max = Math.max.apply(null, TYPE_KEYS.map(function (k) { return scores[k]; }));
+  var tied = TYPE_KEYS.filter(function (k) { return scores[k] === max; });
+  var winner = tied[0];
+  if (tied.length === 2) {
+    for (var j = 0; j < QUESTIONS.length; j++) {
+      var q = QUESTIONS[j];
+      if ((q.aType === tied[0] && q.bType === tied[1]) ||
+          (q.aType === tied[1] && q.bType === tied[0])) {
+        winner = picks[j];
+        break;
+      }
+    }
+  } else if (tied.length >= 3) {
+    for (var m = QUESTIONS.length - 1; m >= 0; m--) {
+      if (tied.indexOf(picks[m]) !== -1) { winner = picks[m]; break; }
+    }
+  }
+  return { key: winner, scores: scores, picks: picks };
+}
+
+// 공개 주소는 head의 og:url 한 곳에서만 읽는다(게시 시 그 블록 주석을 풀어 채움).
+// og:url이 없거나 https가 아니면 비어 있어 링크 없이 복사된다.
+// location.href를 쓰지 않으므로 로컬 파일 경로·localhost가 공유 문구에 새지 않는다.
+var SHARE_URL = "";
+if (typeof document !== "undefined") {
+  var ogUrlMeta = document.querySelector('meta[property="og:url"]');
+  var ogUrl = ogUrlMeta ? ogUrlMeta.getAttribute("content") : "";
+  if (ogUrl && ogUrl.indexOf("https://") === 0) SHARE_URL = ogUrl;
+}
+
+function buildShareText(type, shareUrl) {
+  var lines = [
+    "[도파민 점집] 나는 '" + type.name + "'!",
+    type.share,
+    "너는 뭐 나와?"
+  ];
+  if (typeof shareUrl === "string" && shareUrl.indexOf("https://") === 0) {
+    lines.push(shareUrl);
+  }
+  return lines.join("\n");
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { computeResult: computeResult, buildShareText: buildShareText, QUESTIONS: QUESTIONS, TYPES: TYPES, SHARE_URL: SHARE_URL };
+}
+
+if (typeof document !== "undefined") {
+  var answers = [];
+  var current = 0;
+  var lastShare = "";
+  // 결과 화면에서 마지막 문항만 고치러 온 경우 true. 이때는 10번에서 더 이전으로 못 간다.
+  var fromResult = false;
+  // 공유 복사 비동기 응답이 화면 이탈·재시도 뒤에 도착해 거짓 표시를 남기지 않게 하는 시도 번호.
+  var shareToken = 0;
+
+  function clearShareState() {
+    document.getElementById("copied-msg").textContent = "";
+    var box = document.getElementById("share-fallback");
+    box.value = "";
+    box.classList.add("hidden");
+  }
+
+  function show(id) {
+    // 화면이 바뀌면 진행 중이던 공유 복사의 표시를 무효화한다.
+    shareToken++;
+    ["screen-start", "screen-quiz", "screen-result"].forEach(function (s) {
+      document.getElementById(s).classList.toggle("hidden", s !== id);
+    });
+    // 긴 시작 화면에서 스크롤된 채로 짧은 퀴즈·결과 화면에 오면 제목이 화면 밖에 있을 수 있다.
+    // 부드러운 스크롤은 높이가 급히 줄어드는 전환에서 덜컹거리므로 즉시 맨 위로 올린다.
+    if (typeof window !== "undefined" && window.scrollTo) { window.scrollTo(0, 0); }
+  }
+
+  function focusHeading(id) {
+    var el = document.getElementById(id);
+    if (el && el.focus) {
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    }
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[current];
+    document.getElementById("progress-label").textContent = (current + 1) + " / " + QUESTIONS.length;
+    document.getElementById("progress-fill").style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+    document.getElementById("q-text").textContent = q.text;
+    // 이전으로 돌아온 문항이면 기존 선택을 표시한다. 표시·포커스는 매 렌더마다 새로 정한다.
+    var prev = answers[current];
+    var btnA = document.getElementById("choice-a");
+    var btnB = document.getElementById("choice-b");
+    btnA.textContent = q.a + (prev === true ? " ✓ 이전 선택" : "");
+    btnB.textContent = q.b + (prev === false ? " ✓ 이전 선택" : "");
+    btnA.classList.toggle("selected", prev === true);
+    btnB.classList.toggle("selected", prev === false);
+    btnA.blur(); btnB.blur();
+    // 1번 문항과 결과에서 돌아온 마지막 문항에서는 이전 버튼을 숨긴다(자리만 유지).
+    document.getElementById("btn-back").classList.toggle("invisible", current === 0 || fromResult);
+    // 문항 전환마다 스크롤을 잡으면 멀미가 나므로, 카드 상단이 화면 위로 잘렸을 때만 보정한다.
+    var quiz = document.getElementById("screen-quiz");
+    if (quiz && quiz.getBoundingClientRect && quiz.getBoundingClientRect().top < 0 &&
+        typeof window !== "undefined" && window.scrollTo) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function answer(isA) {
+    // 해당 문항 답만 덮어쓰고 뒤 문항 답은 유지한다. 완료 판정은 answers.length가 아닌 current 기준.
+    answers[current] = isA;
+    current++;
+    if (current < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function nativeShareAvailable(text) {
+    if (typeof navigator === "undefined" || typeof navigator.share !== "function") { return false; }
+    if (typeof navigator.canShare === "function") {
+      try { return navigator.canShare({ title: "도파민 점집", text: text }); }
+      catch (e) { return false; }
+    }
+    return true;
+  }
+
+  function showResult() {
+    fromResult = false;
+    // 점수는 누적하지 않고 answers 전체로 매번 다시 계산한다.
+    var result = computeResult(answers);
+    var type = TYPES[result.key];
+    lastShare = buildShareText(type, SHARE_URL);
+    // 네이티브 공유가 되면 버튼이 실제로 하는 일(공유 시트)과 문구를 맞추고,
+    // 안 되면 기존 복사 문구를 유지한다.
+    document.getElementById("btn-share").textContent = nativeShareAvailable(lastShare)
+      ? "💌 친구에게 공유하기" : "💌 공유 문구 복사하기";
+    document.getElementById("result-name").innerHTML =
+      '<span class="hl">' + type.name + "</span>";
+    document.getElementById("result-fortune").textContent = type.fortune;
+    document.getElementById("result-rx").textContent = type.rx;
+    clearShareState();
+    show("screen-result");
+    focusHeading("result-name");
+  }
+
+  document.getElementById("btn-start").addEventListener("click", function () {
+    answers = []; current = 0; fromResult = false; clearShareState();
+    show("screen-quiz");
+    renderQuestion();
+    focusHeading("q-text");
+  });
+  document.getElementById("choice-a").addEventListener("click", function () { answer(true); });
+  document.getElementById("choice-b").addEventListener("click", function () { answer(false); });
+  document.getElementById("btn-back").addEventListener("click", function () {
+    if (current === 0 || fromResult) { return; }
+    current--;
+    renderQuestion();
+  });
+  document.getElementById("btn-fix-last").addEventListener("click", function () {
+    // 결과 화면에서는 마지막 문항 오클릭만 구제한다. 1~9번까지 거슬러 고치는 건 막는다.
+    fromResult = true;
+    current = QUESTIONS.length - 1;
+    clearShareState();
+    show("screen-quiz");
+    renderQuestion();
+    focusHeading("q-text");
+  });
+  document.getElementById("btn-retry").addEventListener("click", function () {
+    // '다시 하기'는 시작 화면을 거치지 않고 바로 1번 문항으로 간다.
+    answers = []; current = 0; fromResult = false; clearShareState();
+    show("screen-quiz");
+    renderQuestion();
+    focusHeading("q-text");
+  });
+  document.getElementById("btn-share").addEventListener("click", function () {
+    var text = lastShare;
+    shareToken++;
+    var myToken = shareToken;
+    function stale() { return myToken !== shareToken; }
+    var msg = document.getElementById("copied-msg");
+    var box = document.getElementById("share-fallback");
+    function done() {
+      if (stale()) { return; }
+      box.value = "";
+      box.classList.add("hidden");
+      msg.textContent = "공유 문구를 복사했어요. 친구에게 붙여넣어 보세요.";
+    }
+    function showManualCopy() {
+      if (stale()) { return; }
+      box.value = text;
+      box.classList.remove("hidden");
+      box.focus();
+      box.select();
+      msg.textContent = "자동 복사가 안 돼서 아래 문구를 직접 복사해 주세요.";
+    }
+    function fallback() {
+      if (stale()) { return; }
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy") === true; } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) { done(); } else { showManualCopy(); }
+    }
+    function copyFlow() {
+      if (stale()) { return; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else { fallback(); }
+    }
+    // 모바일에서는 복사 후 붙여넣기 단계가 공유를 끊으므로 네이티브 공유 시트를 먼저 쓴다.
+    // 사용자가 시트를 닫은 취소(AbortError)는 실패가 아니므로 안내도 복사 폴백도 없이 끝내고,
+    // 그 외 오류일 때만 기존 복사 흐름으로 넘어간다.
+    if (nativeShareAvailable(text)) {
+      var sharePromise;
+      try {
+        sharePromise = navigator.share({ title: "도파민 점집", text: text });
+      } catch (e) {
+        if (e && e.name === "AbortError") { return; }
+        copyFlow();
+        return;
+      }
+      if (sharePromise && typeof sharePromise.then === "function") {
+        sharePromise.then(function () {
+          if (stale()) { return; }
+          box.value = "";
+          box.classList.add("hidden");
+          msg.textContent = "공유를 마쳤어요. 친구는 뭐가 나올까요?";
+        }, function (e) {
+          if (stale()) { return; }
+          if (e && e.name === "AbortError") { return; }
+          copyFlow();
+        });
+      }
+    } else {
+      copyFlow();
+    }
+  });
+}
+</script>
+</body>
+</html>
