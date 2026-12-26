@@ -113,6 +113,7 @@
     font-size: 17px; font-weight: 900; padding: 16px; border-radius: 18px;
     box-shadow: 0 10px 24px rgba(255,79,163,.4); margin-bottom: 12px;
   }
+  .btn-card { background: #2a0f4d; color: #fff7ec; font-size: 16px; font-weight: 900; padding: 15px; border-radius: 18px; margin-bottom: 12px; }
   .btn-retry { background: #f1e4ff; color: #6d28b8; font-size: 16px; font-weight: 900; padding: 15px; border-radius: 18px; }
   .btn-fix-last { background: transparent; color: #6d28b8; font-size: 14px; font-weight: 900; min-height: 44px; padding: 12px; border-radius: 18px; margin-top: 6px; }
   .copied { text-align: center; font-size: 14px; color: #ff4fa3; font-weight: 800; min-height: 20px; margin-bottom: 10px; }
@@ -171,6 +172,7 @@
     <div class="copied" id="copied-msg"></div>
     <textarea class="share-fallback hidden" id="share-fallback" readonly aria-label="공유 문구 직접 복사"></textarea>
     <button class="btn-share" id="btn-share">💌 공유 문구 복사하기</button>
+    <button class="btn-card" id="btn-card" type="button">🖼 결과 카드 이미지 공유·저장</button>
     <button class="btn-retry" id="btn-retry">다시 하기</button>
     <button class="btn-fix-last" id="btn-fix-last" type="button">← 마지막 문항 수정</button>
   </section>
@@ -343,6 +345,114 @@ if (typeof document !== "undefined") {
     return true;
   }
 
+  // 결과 카드 이미지: 클릭 뒤에 만들면 공유 권한 타이밍을 놓칠 수 있어 결과 표시 때 미리 만든다.
+  // 다시 뽑으면 이전 카드를 버려 옛 결과가 공유되지 않게 한다.
+  var lastType = null;
+  var cardFile = null;
+  var cardToken = 0;
+  var CARD_FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+
+  function wrapCardText(ctx, text, maxWidth) {
+    var lines = [], line = "";
+    for (var i = 0; i < text.length; i++) {
+      var next = line + text[i];
+      if (line && ctx.measureText(next).width > maxWidth) { lines.push(line); line = text[i]; }
+      else { line = next; }
+    }
+    if (line) { lines.push(line); }
+    return lines;
+  }
+
+  // 영역 높이 안에 들어갈 때까지 폰트를 단계 축소해 글자가 URL 등과 겹치지 않게 한다.
+  function fitCardText(ctx, text, maxWidth, maxLines, startSize, weight) {
+    var size = startSize;
+    while (size > 28) {
+      ctx.font = weight + " " + size + "px " + CARD_FONT;
+      var lines = wrapCardText(ctx, text, maxWidth);
+      if (lines.length <= maxLines) { return { size: size, lines: lines }; }
+      size -= 6;
+    }
+    ctx.font = weight + " " + size + "px " + CARD_FONT;
+    return { size: size, lines: wrapCardText(ctx, text, maxWidth).slice(0, maxLines) };
+  }
+
+  function drawResultCard(type) {
+    var c = document.createElement("canvas");
+    c.width = 1080; c.height = 1350;
+    var ctx = c.getContext("2d");
+    var g = ctx.createLinearGradient(0, 0, 0, 1350);
+    g.addColorStop(0, "#4b1d7a"); g.addColorStop(0.55, "#2a0f4d"); g.addColorStop(1, "#1c0836");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "rgba(255,214,245,.5)";
+    ctx.font = "40px " + CARD_FONT;
+    ctx.fillText("✦  ·  ✧  ·  ✦  ·  ✧  ·  ✦", 540, 110);
+    ctx.fillStyle = "#ff4fa3";
+    ctx.font = "800 38px " + CARD_FONT;
+    ctx.fillText("🔮 도파민 점집 결과", 540, 205);
+    ctx.fillStyle = "#d9b8ff";
+    ctx.font = "700 40px " + CARD_FONT;
+    ctx.fillText("그대는 바로…", 540, 300);
+    var name = fitCardText(ctx, type.name, 900, 2, 104, "900");
+    ctx.fillStyle = "#fff7ec";
+    name.lines.forEach(function (ln, i) { ctx.fillText(ln, 540, 430 + i * (name.size * 1.25)); });
+    var y = 430 + name.lines.length * (name.size * 1.25) + 40;
+    ctx.fillStyle = "#ffd93d";
+    ctx.font = "900 36px " + CARD_FONT;
+    ctx.fillText("점  괘", 540, y); y += 70;
+    var fortune = fitCardText(ctx, type.fortune, 880, 3, 58, "800");
+    ctx.fillStyle = "#fff7ec";
+    fortune.lines.forEach(function (ln, i) { ctx.fillText(ln, 540, y + i * (fortune.size * 1.45)); });
+    y += fortune.lines.length * (fortune.size * 1.45) + 50;
+    ctx.fillStyle = "#ff9ecb";
+    ctx.font = "900 36px " + CARD_FONT;
+    ctx.fillText("처  방", 540, y); y += 70;
+    var rx = fitCardText(ctx, type.rx, 880, 3, 54, "800");
+    ctx.fillStyle = "#fff7ec";
+    rx.lines.forEach(function (ln, i) { ctx.fillText(ln, 540, y + i * (rx.size * 1.45)); });
+    ctx.fillStyle = "#d9b8ff";
+    ctx.font = "700 38px " + CARD_FONT;
+    ctx.fillText("친구는 뭐가 나올까요? 10문항 테스트", 540, 1215);
+    ctx.fillStyle = "#ffd93d";
+    ctx.font = "800 40px " + CARD_FONT;
+    ctx.fillText(SHARE_URL.replace("https://", ""), 540, 1285);
+    return c;
+  }
+
+  function prepareResultCard(type) {
+    cardFile = null;
+    var myToken = ++cardToken;
+    function build() {
+      if (myToken !== cardToken) { return; }
+      try {
+        drawResultCard(type).toBlob(function (blob) {
+          if (myToken !== cardToken || !blob) { return; }
+          try { cardFile = new File([blob], "dopamine-result.png", { type: "image/png" }); }
+          catch (e) { cardFile = null; }
+        }, "image/png");
+      } catch (e) { cardFile = null; }
+    }
+    // 카드에 쓸 굵기를 실제 문구로 먼저 불러와야 폴백 폰트로 그려지지 않는다.
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('900 104px "Pretendard Variable"', type.name),
+        document.fonts.load('800 58px "Pretendard Variable"', type.fortune)
+      ]).then(build, build);
+    } else { build(); }
+  }
+
+  function downloadResultCard() {
+    var msg = document.getElementById("copied-msg");
+    if (!cardFile) { msg.textContent = "카드를 만드는 중이에요. 잠시 뒤 다시 눌러 주세요."; return; }
+    var url = URL.createObjectURL(cardFile);
+    var a = document.createElement("a");
+    a.href = url; a.download = "dopamine-result.png";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    // 다운로드 완료 여부는 알 수 없으므로 완료로 단정하지 않는다.
+    msg.textContent = "결과 카드 다운로드를 시작했어요.";
+  }
+
   function showResult() {
     fromResult = false;
     // 점수는 누적하지 않고 answers 전체로 매번 다시 계산한다.
@@ -357,6 +467,8 @@ if (typeof document !== "undefined") {
       '<span class="hl">' + type.name + "</span>";
     document.getElementById("result-fortune").textContent = type.fortune;
     document.getElementById("result-rx").textContent = type.rx;
+    lastType = type;
+    prepareResultCard(type);
     clearShareState();
     show("screen-result");
     focusHeading("result-name");
@@ -390,6 +502,35 @@ if (typeof document !== "undefined") {
     show("screen-quiz");
     renderQuestion();
     focusHeading("q-text");
+  });
+  document.getElementById("btn-card").addEventListener("click", function () {
+    var msg = document.getElementById("copied-msg");
+    if (!cardFile) {
+      if (lastType) { prepareResultCard(lastType); }
+      msg.textContent = "카드를 만드는 중이에요. 잠시 뒤 다시 눌러 주세요.";
+      return;
+    }
+    var payload = { title: "도파민 점집", text: lastShare, files: [cardFile] };
+    var canFiles = false;
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function") {
+      try { canFiles = navigator.canShare(payload); } catch (e) { canFiles = false; }
+    }
+    if (!canFiles) { downloadResultCard(); return; }
+    var p;
+    try { p = navigator.share(payload); }
+    catch (e) {
+      if (e && e.name === "AbortError") { return; }
+      downloadResultCard(); return;
+    }
+    if (p && typeof p.then === "function") {
+      p.then(function () { msg.textContent = "결과 카드를 공유했어요. 친구는 뭐가 나올까요?"; },
+        function (e) {
+          // 사용자가 공유창을 닫은 취소는 실패가 아니므로 조용히 끝낸다.
+          if (e && e.name === "AbortError") { return; }
+          downloadResultCard();
+        });
+    }
   });
   document.getElementById("btn-share").addEventListener("click", function () {
     var text = lastShare;
