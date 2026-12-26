@@ -198,11 +198,11 @@
     <h2>결과 5유형 미리보기</h2>
     <p class="info-desc">도파민 점집은 릴스와 숏폼, 알림 배지, 새벽 쇼핑처럼 하루 동안 마주치는 선택으로 내 자극 습관을 가볍게 비춰보는 오락 테스트예요. 결과는 아래 5유형 중 하나로 나오고, 각 유형의 점괘와 처방은 테스트를 마친 결과 화면에서 확인할 수 있어요.</p>
     <ul class="type-list">
-      <li><strong>엄지마비 릴스귀신</strong><span>짧은 영상을 넘기다 보면 어느새 시간이 사라지는 타입이에요.</span></li>
-      <li><strong>빨간배지 집착령</strong><span>알림 배지를 0개로 만들어야 마음이 놓이는 타입이에요.</span></li>
-      <li><strong>새벽3시 결제요괴</strong><span>밤이 깊어질수록 장바구니와 결제 버튼이 가까워지는 타입이에요.</span></li>
-      <li><strong>도파민 폭주족</strong><span>배속과 동시 재생처럼 자극을 한꺼번에 몰아 즐기는 타입이에요.</span></li>
-      <li><strong>디지털 해탈신선</strong><span>폰을 내려놓고 쉬는 시간을 비교적 잘 지키는 타입이에요.</span></li>
+      <li><strong><a href="results/reels-ghost/">엄지마비 릴스귀신</a></strong><span>짧은 영상을 넘기다 보면 어느새 시간이 사라지는 타입이에요.</span></li>
+      <li><strong><a href="results/badge-spirit/">빨간배지 집착령</a></strong><span>알림 배지를 0개로 만들어야 마음이 놓이는 타입이에요.</span></li>
+      <li><strong><a href="results/midnight-shopper/">새벽3시 결제요괴</a></strong><span>밤이 깊어질수록 장바구니와 결제 버튼이 가까워지는 타입이에요.</span></li>
+      <li><strong><a href="results/dopamine-racer/">도파민 폭주족</a></strong><span>배속과 동시 재생처럼 자극을 한꺼번에 몰아 즐기는 타입이에요.</span></li>
+      <li><strong><a href="results/digital-sage/">디지털 해탈신선</a></strong><span>폰을 내려놓고 쉬는 시간을 비교적 잘 지키는 타입이에요.</span></li>
     </ul>
     <h2>자주 묻는 질문</h2>
     <details><summary>도파민 점집은 무료인가요?</summary><p>네, 무료로 이용할 수 있어요. 회원가입 없이 바로 10문항 테스트를 시작할 수 있어요.</p></details>
@@ -237,11 +237,11 @@ var QUESTIONS = [
 ];
 
 var TYPES = {
-  shortform: { name: "엄지마비 릴스귀신", fortune: "엄지가 먼저 가고 주인은 뒤늦게 따라오는구나", rx: "릴스 앱을 홈 화면 마지막 장으로 옮기기", share: "내 엄지는 이미 내 것이 아니래 👻" },
-  alert:     { name: "빨간배지 집착령",   fortune: "빨간 점 하나에 마음이 들썩이는구나", rx: "가장 자주 보는 앱의 알림 배지 끄기", share: "빨간 점이 나를 조종한대 👀" },
-  spending:  { name: "새벽3시 결제요괴",  fortune: "달이 뜨면 장바구니가 불어나는구나", rx: "자주 쓰는 쇼핑 앱 하나 지금 로그아웃해 두기", share: "내 지갑은 밤에 잠을 안 잔대 🌙" },
-  runaway:   { name: "도파민 폭주족",     fortune: "재미 하나론 성에 안 차는 팔자로다", rx: "폰 보기 전 15분 종료 타이머 맞추기", share: "내 뇌는 오늘도 놀이공원 개장 🎢" },
-  sage:      { name: "디지털 해탈신선",   fortune: "폰을 내려놓으니 산천이 네 것이로다", rx: "오늘 밤 침대에 폰 안 들고 가기", share: "나 하산해도 된대 🧘" }
+  shortform: { slug: "reels-ghost", name: "엄지마비 릴스귀신", fortune: "엄지가 먼저 가고 주인은 뒤늦게 따라오는구나", rx: "릴스 앱을 홈 화면 마지막 장으로 옮기기", share: "내 엄지는 이미 내 것이 아니래 👻" },
+  alert:     { slug: "badge-spirit", name: "빨간배지 집착령",   fortune: "빨간 점 하나에 마음이 들썩이는구나", rx: "가장 자주 보는 앱의 알림 배지 끄기", share: "빨간 점이 나를 조종한대 👀" },
+  spending:  { slug: "midnight-shopper", name: "새벽3시 결제요괴",  fortune: "달이 뜨면 장바구니가 불어나는구나", rx: "자주 쓰는 쇼핑 앱 하나 지금 로그아웃해 두기", share: "내 지갑은 밤에 잠을 안 잔대 🌙" },
+  runaway:   { slug: "dopamine-racer", name: "도파민 폭주족",     fortune: "재미 하나론 성에 안 차는 팔자로다", rx: "폰 보기 전 15분 종료 타이머 맞추기", share: "내 뇌는 오늘도 놀이공원 개장 🎢" },
+  sage:      { slug: "digital-sage", name: "디지털 해탈신선",   fortune: "폰을 내려놓으니 산천이 네 것이로다", rx: "오늘 밤 침대에 폰 안 들고 가기", share: "나 하산해도 된대 🧘" }
 };
 var TYPE_KEYS = ["shortform", "alert", "spending", "runaway", "sage"];
 
@@ -495,7 +495,7 @@ if (typeof document !== "undefined") {
     // 점수는 누적하지 않고 answers 전체로 매번 다시 계산한다.
     var result = computeResult(answers);
     var type = TYPES[result.key];
-    lastShare = buildShareText(type, SHARE_URL);
+    lastShare = buildShareText(type, SHARE_URL ? SHARE_URL + "results/" + type.slug + "/" : "");
     // 네이티브 공유가 되면 버튼이 실제로 하는 일(공유 시트)과 문구를 맞추고,
     // 안 되면 기존 복사 문구를 유지한다.
     document.getElementById("btn-share").textContent = nativeShareAvailable(lastShare)
