@@ -139,6 +139,7 @@
   .info summary { font-size: 15.5px; font-weight: 900; cursor: pointer; min-height: 24px; }
   .info details p { font-size: 14.5px; line-height: 1.7; color: #5b4a78; margin-top: 8px; }
   .hidden { display: none; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #ff4fa3; outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -157,7 +158,7 @@
     <h1>내 <span class="hl">도파민</span> 점괘</h1>
     <p class="desc">기상부터 새벽까지, 하루를 따라가는 10문항.<br>가볍게 그대의 도파민 기운을 읽어드리오.<br>솔직하게 답할수록 점괘가 더 흥미롭게 풀리니라.</p>
     <div class="meta"><span>✨ 결과 5유형</span><span>🔮 점괘 + 처방</span><span>💌 친구 공유</span></div>
-    <button class="btn-main" id="btn-start">점괘 보러 가기 →</button>
+    <button type="button" class="btn-main" id="btn-start">점괘 보러 가기 →</button>
   </section>
 
   <section id="screen-quiz" class="card hidden">
@@ -168,8 +169,8 @@
     <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="q-num">QUESTION</div>
     <div class="q-text" id="q-text" tabindex="-1"></div>
-    <button class="choice" id="choice-a"></button>
-    <button class="choice" id="choice-b"></button>
+    <button type="button" class="choice" id="choice-a"></button>
+    <button type="button" class="choice" id="choice-b"></button>
   </section>
 
   <section id="screen-result" class="card hidden">
@@ -186,9 +187,9 @@
     </div>
     <div class="copied" id="copied-msg"></div>
     <textarea class="share-fallback hidden" id="share-fallback" readonly aria-label="공유 문구 직접 복사"></textarea>
-    <button class="btn-share" id="btn-share">💌 공유 문구 복사하기</button>
+    <button type="button" class="btn-share" id="btn-share">💌 공유 문구 복사하기</button>
     <button class="btn-card" id="btn-card" type="button">🖼 결과 카드 이미지 공유·저장</button>
-    <button class="btn-retry" id="btn-retry">다시 하기</button>
+    <button type="button" class="btn-retry" id="btn-retry">다시 하기</button>
     <button class="btn-fix-last" id="btn-fix-last" type="button">← 마지막 문항 수정</button>
     <p style="margin:14px 0 0;font-size:13px;text-align:center"><a href="https://github.com/treo66243-ctrl/dopamine-test/discussions/2" target="_blank" rel="noopener">다음에 해보고 싶은 테스트 주제 투표하기 ↗</a><br><span style="opacity:.75">시기 미정·참고용 투표예요. 참여하려면 GitHub 로그인 필요</span></p>
   </section>
