@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "도파민 점집", "url": "https://treo66243-ctrl.github.io/dopamine-test/", "description": "기상부터 새벽까지 하루를 따라가는 10문항 오락 테스트. 내 도파민 점괘와 처방을 보고 친구 결과와 비교해 보세요.", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Web", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "도파민 점집은 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 무료로 이용할 수 있어요. 회원가입 없이 바로 10문항 테스트를 시작할 수 있어요."}}, {"@type": "Question", "name": "총 몇 문항인가요?", "acceptedAnswer": {"@type": "Answer", "text": "기상부터 새벽까지 하루의 선택을 묻는 10문항이에요. 답을 마치면 결과 5유형 중 하나와 점괘, 처방을 보여드려요."}}, {"@type": "Question", "name": "의학적 진단인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 도파민 점집은 재미로 보는 순수 오락용 테스트이며, 의학적 진단이나 치료를 대신하지 않아요."}}, {"@type": "Question", "name": "결과는 어떻게 공유하나요?", "acceptedAnswer": {"@type": "Answer", "text": "결과 화면에서 공유 문구를 복사하거나 친구에게 공유할 수 있고, 결과 카드 이미지를 공유·저장하는 버튼도 있어요."}}]}</script>
 <meta name="description" content="기상부터 새벽까지 하루를 따라가는 10문항 오락 테스트. 내 도파민 점괘와 처방을 보고 친구 결과와 비교해 보세요.">
 <meta name="theme-color" content="#2a0f4d">
 <meta property="og:type" content="website">
@@ -123,6 +124,18 @@
     background: rgba(28,8,54,.92); backdrop-filter: blur(6px);
     color: #c9a8f5; font-size: 12.5px; text-align: center; padding: 14px 16px;
   }
+
+  .info { margin-top: 18px; background: rgba(255,247,236,.96); color: #2a0f4d; border-radius: 28px; padding: 26px 22px 28px; box-shadow: 0 18px 44px rgba(10,0,30,.35); }
+  .info h2 { font-size: 22px; font-weight: 900; letter-spacing: -.5px; margin-bottom: 10px; }
+  .info .info-desc { font-size: 15px; line-height: 1.75; color: #5b4a78; margin-bottom: 18px; }
+  .type-list { list-style: none; margin-bottom: 26px; }
+  .type-list li { background: #fff; border: 2px solid #ead9ff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+  .type-list strong { display: block; font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+  .type-list span { font-size: 14.5px; line-height: 1.65; color: #5b4a78; }
+  .info details { border-top: 2px solid #ead9ff; padding: 14px 2px; }
+  .info details:last-of-type { border-bottom: 2px solid #ead9ff; }
+  .info summary { font-size: 15.5px; font-weight: 900; cursor: pointer; min-height: 24px; }
+  .info details p { font-size: 14.5px; line-height: 1.7; color: #5b4a78; margin-top: 8px; }
   .hidden { display: none; }
 </style>
 </head>
@@ -175,6 +188,23 @@
     <button class="btn-card" id="btn-card" type="button">🖼 결과 카드 이미지 공유·저장</button>
     <button class="btn-retry" id="btn-retry">다시 하기</button>
     <button class="btn-fix-last" id="btn-fix-last" type="button">← 마지막 문항 수정</button>
+  </section>
+
+  <section class="info" aria-label="도파민 점집 소개와 자주 묻는 질문">
+    <h2>결과 5유형 미리보기</h2>
+    <p class="info-desc">도파민 점집은 릴스와 숏폼, 알림 배지, 새벽 쇼핑처럼 하루 동안 마주치는 선택으로 내 자극 습관을 가볍게 비춰보는 오락 테스트예요. 결과는 아래 5유형 중 하나로 나오고, 각 유형의 점괘와 처방은 테스트를 마친 결과 화면에서 확인할 수 있어요.</p>
+    <ul class="type-list">
+      <li><strong>엄지마비 릴스귀신</strong><span>짧은 영상을 넘기다 보면 어느새 시간이 사라지는 타입이에요.</span></li>
+      <li><strong>빨간배지 집착령</strong><span>알림 배지를 0개로 만들어야 마음이 놓이는 타입이에요.</span></li>
+      <li><strong>새벽3시 결제요괴</strong><span>밤이 깊어질수록 장바구니와 결제 버튼이 가까워지는 타입이에요.</span></li>
+      <li><strong>도파민 폭주족</strong><span>배속과 동시 재생처럼 자극을 한꺼번에 몰아 즐기는 타입이에요.</span></li>
+      <li><strong>디지털 해탈신선</strong><span>폰을 내려놓고 쉬는 시간을 비교적 잘 지키는 타입이에요.</span></li>
+    </ul>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>도파민 점집은 무료인가요?</summary><p>네, 무료로 이용할 수 있어요. 회원가입 없이 바로 10문항 테스트를 시작할 수 있어요.</p></details>
+    <details><summary>총 몇 문항인가요?</summary><p>기상부터 새벽까지 하루의 선택을 묻는 10문항이에요. 답을 마치면 결과 5유형 중 하나와 점괘, 처방을 보여드려요.</p></details>
+    <details><summary>의학적 진단인가요?</summary><p>아니요. 도파민 점집은 재미로 보는 순수 오락용 테스트이며, 의학적 진단이나 치료를 대신하지 않아요.</p></details>
+    <details><summary>결과는 어떻게 공유하나요?</summary><p>결과 화면에서 공유 문구를 복사하거나 친구에게 공유할 수 있고, 결과 카드 이미지를 공유·저장하는 버튼도 있어요.</p></details>
   </section>
 </div>
 
