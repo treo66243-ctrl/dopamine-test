@@ -163,10 +163,10 @@
 
   <section id="screen-quiz" class="card hidden">
     <div class="progress-row">
-      <span class="progress-label" id="progress-label">1 / 10</span>
+      <span class="progress-label" id="progress-label" aria-hidden="true">1 / 10</span>
       <button class="btn-back invisible" id="btn-back" type="button">← 이전</button>
     </div>
-    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="테스트 진행 상황" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" aria-valuetext="10문항 중 1번째"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="q-num">QUESTION</div>
     <div class="q-text" id="q-text" tabindex="-1"></div>
     <button type="button" class="choice" id="choice-a"></button>
@@ -185,7 +185,7 @@
       <div class="label">처 방</div>
       <div class="text" id="result-rx"></div>
     </div>
-    <div class="copied" id="copied-msg"></div>
+    <div class="copied" id="copied-msg" role="status" aria-atomic="true"></div>
     <textarea class="share-fallback hidden" id="share-fallback" readonly aria-label="공유 문구 직접 복사"></textarea>
     <button type="button" class="btn-share" id="btn-share">💌 공유 문구 복사하기</button>
     <button class="btn-card" id="btn-card" type="button">🖼 결과 카드 이미지 공유·저장</button>
@@ -313,7 +313,20 @@ if (typeof document !== "undefined") {
   // 공유 복사 비동기 응답이 화면 이탈·재시도 뒤에 도착해 거짓 표시를 남기지 않게 하는 시도 번호.
   var shareToken = 0;
 
+  // 같은 상태 문구를 반복해서 보여줄 때도 스크린리더가 다시 읽도록 비웠다가 다시 넣는다.
+  var statusTimer = null;
+  function setStatus(text) {
+    var msg = document.getElementById("copied-msg");
+    if (statusTimer) { clearTimeout(statusTimer); }
+    msg.textContent = "";
+    statusTimer = setTimeout(function () {
+      statusTimer = null;
+      msg.textContent = text;
+    }, 60);
+  }
+
   function clearShareState() {
+    if (statusTimer) { clearTimeout(statusTimer); statusTimer = null; }
     document.getElementById("copied-msg").textContent = "";
     var box = document.getElementById("share-fallback");
     box.value = "";
@@ -342,6 +355,10 @@ if (typeof document !== "undefined") {
     var q = QUESTIONS[current];
     document.getElementById("progress-label").textContent = (current + 1) + " / " + QUESTIONS.length;
     document.getElementById("progress-fill").style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+    var bar = document.getElementById("progress-bar");
+    bar.setAttribute("aria-valuemax", String(QUESTIONS.length));
+    bar.setAttribute("aria-valuenow", String(current + 1));
+    bar.setAttribute("aria-valuetext", QUESTIONS.length + "문항 중 " + (current + 1) + "번째");
     document.getElementById("q-text").textContent = q.text;
     // 이전으로 돌아온 문항이면 기존 선택을 표시한다. 표시·포커스는 매 렌더마다 새로 정한다.
     var prev = answers[current];
@@ -368,6 +385,8 @@ if (typeof document !== "undefined") {
     current++;
     if (current < QUESTIONS.length) {
       renderQuestion();
+      // 선택 버튼을 blur만 하면 키보드·스크린리더 포커스가 문항마다 풀리므로 새 질문으로 옮긴다.
+      focusHeading("q-text");
     } else {
       showResult();
     }
@@ -480,14 +499,14 @@ if (typeof document !== "undefined") {
 
   function downloadResultCard() {
     var msg = document.getElementById("copied-msg");
-    if (!cardFile) { msg.textContent = "카드를 만드는 중이에요. 잠시 뒤 다시 눌러 주세요."; return; }
+    if (!cardFile) { setStatus("카드를 만드는 중이에요. 잠시 뒤 다시 눌러 주세요."); return; }
     var url = URL.createObjectURL(cardFile);
     var a = document.createElement("a");
     a.href = url; a.download = "dopamine-result.png";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     // 다운로드 완료 여부는 알 수 없으므로 완료로 단정하지 않는다.
-    msg.textContent = "결과 카드 다운로드를 시작했어요.";
+    setStatus("결과 카드 다운로드를 시작했어요.");
   }
 
   function showResult() {
@@ -523,6 +542,8 @@ if (typeof document !== "undefined") {
     if (current === 0 || fromResult) { return; }
     current--;
     renderQuestion();
+    // 1번으로 돌아가면 이전 버튼이 숨겨져 포커스가 풀리므로 질문으로 옮긴다.
+    focusHeading("q-text");
   });
   document.getElementById("btn-fix-last").addEventListener("click", function () {
     // 결과 화면에서는 마지막 문항 오클릭만 구제한다. 1~9번까지 거슬러 고치는 건 막는다.
@@ -544,7 +565,7 @@ if (typeof document !== "undefined") {
     var msg = document.getElementById("copied-msg");
     if (!cardFile) {
       if (lastType) { prepareResultCard(lastType); }
-      msg.textContent = "카드를 만드는 중이에요. 잠시 뒤 다시 눌러 주세요.";
+      setStatus("카드를 만드는 중이에요. 잠시 뒤 다시 눌러 주세요.");
       return;
     }
     var payload = { title: "도파민 점집", text: lastShare, files: [cardFile] };
@@ -561,7 +582,7 @@ if (typeof document !== "undefined") {
       downloadResultCard(); return;
     }
     if (p && typeof p.then === "function") {
-      p.then(function () { msg.textContent = "결과 카드를 공유했어요. 친구는 뭐가 나올까요?"; },
+      p.then(function () { setStatus("결과 카드를 공유했어요. 친구는 뭐가 나올까요?"); },
         function (e) {
           // 사용자가 공유창을 닫은 취소는 실패가 아니므로 조용히 끝낸다.
           if (e && e.name === "AbortError") { return; }
@@ -580,7 +601,7 @@ if (typeof document !== "undefined") {
       if (stale()) { return; }
       box.value = "";
       box.classList.add("hidden");
-      msg.textContent = "공유 문구를 복사했어요. 친구에게 붙여넣어 보세요.";
+      setStatus("공유 문구를 복사했어요. 친구에게 붙여넣어 보세요.");
     }
     function showManualCopy() {
       if (stale()) { return; }
@@ -588,7 +609,7 @@ if (typeof document !== "undefined") {
       box.classList.remove("hidden");
       box.focus();
       box.select();
-      msg.textContent = "자동 복사가 안 돼서 아래 문구를 직접 복사해 주세요.";
+      setStatus("자동 복사가 안 돼서 아래 문구를 직접 복사해 주세요.");
     }
     function fallback() {
       if (stale()) { return; }
@@ -623,7 +644,7 @@ if (typeof document !== "undefined") {
           if (stale()) { return; }
           box.value = "";
           box.classList.add("hidden");
-          msg.textContent = "공유를 마쳤어요. 친구는 뭐가 나올까요?";
+          setStatus("공유를 마쳤어요. 친구는 뭐가 나올까요?");
         }, function (e) {
           if (stale()) { return; }
           if (e && e.name === "AbortError") { return; }
