@@ -143,6 +143,11 @@
   @media (prefers-reduced-motion: reduce) {
     button, .progress-fill { transition: none; }
   }
+  @media (forced-colors: active) {
+    a:focus-visible, button:focus-visible, summary:focus-visible, textarea:focus { outline: 3px solid CanvasText; outline-offset: 3px; }
+    .choice.selected { background: Highlight; color: HighlightText; border-color: Highlight; box-shadow: none; }
+    .progress-fill { background: Highlight; }
+  }
 </style>
 </head>
 <body>
