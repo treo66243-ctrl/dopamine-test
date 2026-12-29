@@ -21,7 +21,7 @@
 - [도파민 폭주족](https://treo66243-ctrl.github.io/dopamine-test/results/dopamine-racer/)
 - [디지털 해탈신선](https://treo66243-ctrl.github.io/dopamine-test/results/digital-sage/)
 
-만든 이의 다른 도구: [사장님답글 생성기](https://treo66243-ctrl.github.io/review-generator/) — 매장·배달 리뷰 답글 작성 도우미 (문구팩은 판매 준비 중, 아직 구매 불가)
+만든 이의 다른 도구: [사장님답글 생성기](https://treo66243-ctrl.github.io/review-generator/) (매장·배달 리뷰 답글, 무료) · [상황별 리뷰 답변 130개 PDF](https://kmong.com/gig/980550) (크몽 5,000원, 유료)
 
 의견·다음 주제 투표: https://github.com/treo66243-ctrl/dopamine-test/discussions (GitHub 로그인 필요)
 
