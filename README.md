@@ -24,3 +24,7 @@
 만든 이의 다른 도구: [사장님답글 생성기](https://treo66243-ctrl.github.io/review-generator/) — 매장·배달 리뷰 답글 작성 도우미 (문구팩은 판매 준비 중, 아직 구매 불가)
 
 의견·다음 주제 투표: https://github.com/treo66243-ctrl/dopamine-test/discussions (GitHub 로그인 필요)
+
+## 라이선스
+
+코드는 MIT 라이선스입니다. 다만 한국어 문구 콘텐츠(답글 템플릿·예시 문구·운세/테스트 문항과 이미지)는 MIT 적용 대상이 아니며 저작권이 저자에게 있습니다. 상업적 재사용은 허락 없이 하지 말아 주세요.
